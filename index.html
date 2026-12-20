@@ -283,12 +283,21 @@
             .dots { display: none; }
         }
         @media (max-width: 480px) {
-            .phone { height: 420px; }
-            .float { font-size: 0.74rem; padding: 8px 11px; }
-            .float.a { left: -30%; top: 36%; }
-            .float.b { right: -26%; bottom: 14%; }
-            .app-title img { width: 54px; height: 54px; }
-            .store { flex: 1; justify-content: center; }
+            .panel { padding-top: 84px; }
+            .inner { gap: 36px; }
+            .phone { height: min(500px, 64svh); border-radius: 40px; padding: 8px; }
+            .screen { border-radius: 32px; }
+            .phone::before { box-shadow: 0 calc(min(500px, 64svh) * 0.12) 0 #1b1e26; }
+            /* compact chips that hug the phone edges instead of covering the screen */
+            .float { font-size: 0.72rem; padding: 6px 10px 6px 6px; gap: 7px; border-radius: 13px; }
+            .float .ic { width: 24px; height: 24px; font-size: 13px; border-radius: 8px; }
+            .float small { display: none; }
+            .float.a { left: -14%; top: 52%; }
+            .float.b { right: -12%; bottom: 7%; }
+            .app-title { gap: 14px; }
+            .app-title img { width: 52px; height: 52px; border-radius: 14px; }
+            .app-title h2 { font-size: clamp(1.75rem, 8.4vw, 2.1rem); }
+            .store { flex: 1; justify-content: center; white-space: nowrap; padding: 9px 12px; gap: 8px; font-size: 0.95rem; }
             .lineup a { width: 100%; }
         }
         @media (prefers-reduced-motion: reduce) {
